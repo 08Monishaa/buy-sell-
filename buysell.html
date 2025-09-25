@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy & Sell Marketplace</title>
+<style>
+  *{margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
+  body{background:url('https://images.unsplash.com/photo-1567016432779-3d4a0f2957be?auto=format&fit=crop&w=1470&q=80') no-repeat center/cover; background-size:cover; color:#fff;}
+  
+  header{background:rgba(0,0,0,0.7); text-align:center; padding:20px;}
+  header h1{font-size:2.5em;}
+  nav a{margin:0 15px; color:white; text-decoration:none; font-weight:bold; cursor:pointer;}
+  nav a:hover{text-decoration:underline;}
+
+  .hero{height:70vh; display:flex; justify-content:center; align-items:center; text-align:center; background:rgba(0,0,0,0.5);}
+  .hero div{padding:40px; border-radius:15px;}
+  .hero button{margin-top:20px; padding:12px 25px; background:#ffd700; color:#000; border:none; border-radius:25px; cursor:pointer; font-weight:bold;}
+  .hero button:hover{background:#ffcc00;}
+
+  .section{max-width:1200px; margin:50px auto;}
+  h2{margin-bottom:20px; text-align:center;}
+
+  .products{display:flex; flex-wrap:wrap; justify-content:center; gap:20px;}
+  .product-card{background:rgba(0,0,0,0.6); border-radius:15px; width:250px; text-align:center; overflow:hidden; transition:transform 0.3s;}
+  .product-card:hover{transform:translateY(-5px);}
+  .product-card img{width:100%; height:200px; object-fit:cover;}
+  .product-card h3, .product-card p{margin:10px 0; font-weight:bold;}
+  .product-card button{width:100%; padding:10px; border:none; background:#ff416c; color:white; cursor:pointer; font-weight:bold; border-radius:0 0 15px 15px;}
+  .product-card button:hover{background:#e65c50;}
+
+  .sell-form{max-width:600px; margin:50px auto; background:rgba(0,0,0,0.6); padding:30px; border-radius:15px;}
+  .sell-form input, .sell-form textarea{width:100%; padding:12px; margin-bottom:15px; border:none; border-radius:8px;}
+  .sell-form button{padding:12px; width:100%; background:#ffd700; color:#000; border:none; border-radius:8px; cursor:pointer; font-weight:bold;}
+  .sell-form button:hover{background:#ffcc00;}
+
+  footer{background:rgba(0,0,0,0.7); text-align:center; padding:15px; margin-top:50px;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Buy & Sell Marketplace</h1>
+  <nav>
+    <a onclick="showSection('hero')">Home</a>
+    <a onclick="showSection('buy')">Buy Products</a>
+    <a onclick="showSection('sell')">Sell Products</a>
+  </nav>
+</header>
+
+<!-- Hero Section -->
+<section class="hero section" id="hero">
+  <div>
+    <h2>Welcome to Your Online Marketplace</h2>
+    <p>Buy your favorite products or sell your items easily!</p>
+    <button onclick="showSection('buy')">Start Buying</button>
+  </div>
+</section>
+
+<!-- Buy Products Section -->
+<section class="section" id="buy" style="display:none;">
+  <h2>Buy Products</h2>
+  <div class="products" id="product-list">
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1580910051077-3f2b1c5235ed?auto=format&fit=crop&w=800&q=80" alt="Smartphone">
+      <h3>Smartphone</h3>
+      <p>₹15,000</p>
+      <button onclick="buyProduct('Smartphone',15000)">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1601924582975-cf2745e62b2b?auto=format&fit=crop&w=800&q=80" alt="Headphones">
+      <h3>Wireless Headphones</h3>
+      <p>₹3,500</p>
+      <button onclick="buyProduct('Wireless Headphones',3500)">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1616627787255-3b1a856c9d89?auto=format&fit=crop&w=800&q=80" alt="Laptop">
+      <h3>Laptop</h3>
+      <p>₹50,000</p>
+      <button onclick="buyProduct('Laptop',50000)">Buy Now</button>
+    </div>
+    <div class="product-card">
+      <img src="https://images.unsplash.com/photo-1581291519195-ef11498d1cf6?auto=format&fit=crop&w=800&q=80" alt="Camera">
+      <h3>DSLR Camera</h3>
+      <p>₹25,000</p>
+      <button onclick="buyProduct('DSLR Camera',25000)">Buy Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- Sell Products Section -->
+<section class="section" id="sell" style="display:none;">
+  <h2>Sell Your Product</h2>
+  <div class="sell-form">
+    <form onsubmit="submitSellForm(event)">
+      <input type="text" placeholder="Product Name" required>
+      <input type="number" placeholder="Price (₹)" required>
+      <input type="url" placeholder="Image URL" required>
+      <textarea placeholder="Description" rows="4" required></textarea>
+      <button type="submit">Submit Product</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2025 Buy & Sell Marketplace | All Rights Reserved</p>
+</footer>
+
+<script>
+function showSection(id){
+  document.getElementById('hero').style.display='none';
+  document.getElementById('buy').style.display='none';
+  document.getElementById('sell').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+
+// Buy product function
+function buyProduct(name, price){
+  const now = new Date();
+  const deliveryTime = new Date(now.getTime() + 60*60000); // 1 hour later
+  const hours = deliveryTime.getHours();
+  const minutes = deliveryTime.getMinutes().toString().padStart(2,'0');
+  alert(`✅ Purchase Successful!\nProduct: ${name}\nPrice: ₹${price}\nEstimated Delivery Time: ${hours}:${minutes}`);
+}
+
+// Sell product function
+function submitSellForm(event){
+  event.preventDefault();
+  alert('✅ Product submitted successfully! It will be listed soon.');
+  event.target.reset();
+}
+</script>
+
+</body>
+</html>
